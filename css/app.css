@@ -1,0 +1,35 @@
+:root { color-scheme: dark; --bg:#111418; --card:#1b2027; --line:#2c333d; --text:#eef1f4; --muted:#98a2ae; --accent:#4f8cff; --ok:#35b26f; --warn:#e5a13a; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 system-ui, sans-serif; }
+main { max-width:560px; margin:0 auto; padding:16px 12px calc(88px + env(safe-area-inset-bottom)); }
+h1 { font-size:22px; margin:4px 0 14px; }
+h2 { font-size:17px; margin:0 0 4px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:12px; }
+.muted { color:var(--muted); font-size:14px; }
+.hint { color:var(--warn); font-size:14px; }
+button, input, select { font:inherit; color:inherit; background:#252b34; border:1px solid var(--line); border-radius:10px; min-height:44px; padding:0 12px; }
+button { cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+button.wide, select.wide { width:100%; margin-top:8px; }
+button.small { min-width:36px; padding:0; }
+input.num { width:100%; min-width:0; text-align:center; padding:0 2px; }
+input.bad { border-color:#e5534b; }
+.row { display:grid; grid-template-columns:36px minmax(0,1fr) 36px 36px minmax(0,.8fr) 36px 44px 36px; gap:3px; margin-top:6px; align-items:center; }
+.row.head { color:var(--muted); font-size:12px; text-align:center; }
+.row.done input.num { border-color:var(--ok); }
+.row .check.on { background:var(--ok); border-color:var(--ok); color:#fff; }
+.drop { display:grid; grid-template-columns:auto 1fr 1fr 36px; gap:6px; margin:6px 0 0 36px; align-items:center; }
+.line { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+.line > input, .line > select { flex:1; min-width:0; }
+#nav { position:fixed; bottom:0; left:0; right:0; display:grid; grid-template-columns:repeat(4,1fr); background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+#nav button { background:none; border:0; border-radius:0; color:var(--muted); min-height:56px; }
+#nav button.on { color:var(--accent); font-weight:600; }
+#banner { background:#5a2320; padding:10px 14px; }
+svg.chart { width:100%; height:auto; }
+svg.chart text { fill:var(--muted); font-size:11px; }
+svg.chart polyline { fill:none; stroke:var(--accent); stroke-width:2.5; }
+svg.chart circle { fill:var(--accent); }
+details { margin-top:8px; }
+details .field { display:block; margin-top:6px; }
+details .field input { width:100%; }
+button:disabled { opacity:.35; cursor:default; }
